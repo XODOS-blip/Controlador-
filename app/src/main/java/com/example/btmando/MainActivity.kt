@@ -57,10 +57,10 @@ class MainActivity : Activity() {
     private var ly = 0
 
     // Bits de botones (uso HID n -> bit n-1)
-    private val A = 1 shl 0
-    private val B = 1 shl 1
-    private val X = 1 shl 3
-    private val Y = 1 shl 4
+    private val BTN_A = 1 shl 0
+    private val BTN_B = 1 shl 1
+    private val BTN_X = 1 shl 3
+    private val BTN_Y = 1 shl 4
     private val L1 = 1 shl 6
     private val R1 = 1 shl 7
     private val SELECT = 1 shl 10
@@ -212,7 +212,7 @@ class MainActivity : Activity() {
         root.addView(center, LinearLayout.LayoutParams(0, -1, 1f))
 
         val face = FaceView(this) { mask ->
-            val face = A or B or X or Y
+            val face = BTN_A or BTN_B or BTN_X or BTN_Y
             buttons = (buttons and face.inv()) or mask
             send()
         }
@@ -282,10 +282,10 @@ class MainActivity : Activity() {
         }
 
         private fun defs(): List<Triple<Int, Pair<Float, Float>, String>> = listOf(
-            Triple(Y, 0.5f to 0.2f, "Y"),
-            Triple(X, 0.2f to 0.5f, "X"),
-            Triple(B, 0.8f to 0.5f, "B"),
-            Triple(A, 0.5f to 0.8f, "A")
+            Triple(BTN_Y, 0.5f to 0.2f, "Y"),
+            Triple(BTN_X, 0.2f to 0.5f, "X"),
+            Triple(BTN_B, 0.8f to 0.5f, "B"),
+            Triple(BTN_A, 0.5f to 0.8f, "A")
         )
 
         private fun colorOf(label: String) = when (label) {
